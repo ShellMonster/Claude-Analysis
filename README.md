@@ -29,14 +29,14 @@ This repository contains the results of a two-phase security audit of Claude Cod
 
 | File | Content | Size |
 |------|---------|------|
-| [evidence/task-1-flag-list.txt](evidence/task-1-flag-list.txt) | Complete GrowthBook Feature Flag inventory (82 flags) | 46KB |
-| [evidence/task-2-anti-distill.txt](evidence/task-2-anti-distill.txt) | Anti-distillation fake tool injection mechanism | 7KB |
-| [evidence/task-3-event-types.txt](evidence/task-3-event-types.txt) | Telemetry event field mapping (739 logEvent calls) | 40KB |
-| [evidence/task-4-feature-gates.txt](evidence/task-4-feature-gates.txt) | Build-time feature gates (960 `feature()` calls, 85 flags) | 19KB |
-| [evidence/task-5-model-system.txt](evidence/task-5-model-system.txt) | Model family tree, aliases, degradation chains | 18KB |
-| [evidence/task-6-auth-flow.txt](evidence/task-6-auth-flow.txt) | OAuth lifecycle, session ingress, 401 recovery | 15KB |
-| [evidence/task-7-billing.txt](evidence/task-7-billing.txt) | Pricing tiers, quota checks, overage credit | 15KB |
-| [evidence/task-8-error-handling.txt](evidence/task-8-error-handling.txt) | HTTP error handling, retry strategy, model fallback | 15KB |
+| [01-growthbook-feature-flags.md](evidence/01-growthbook-feature-flags.md) | Complete GrowthBook Feature Flag inventory (82 flags) | 46KB |
+| [02-anti-distillation.md](evidence/02-anti-distillation.md) | Anti-distillation fake tool injection mechanism | 7KB |
+| [03-telemetry-events.md](evidence/03-telemetry-events.md) | Telemetry event field mapping (739 logEvent calls) | 47KB |
+| [04-build-time-gates.md](evidence/04-build-time-gates.md) | Build-time feature gates (960 `feature()` calls, 85 flags) | 19KB |
+| [05-model-system.md](evidence/05-model-system.md) | Model family tree, aliases, degradation chains | 18KB |
+| [06-auth-session-tracing.md](evidence/06-auth-session-tracing.md) | OAuth lifecycle, session ingress, 401 recovery | 15KB |
+| [07-billing-quota.md](evidence/07-billing-quota.md) | Pricing tiers, quota checks, overage credit | 15KB |
+| [08-api-error-handling.md](evidence/08-api-error-handling.md) | HTTP error handling, retry strategy, model fallback | 15KB |
 
 ## 🔑 Key Findings
 

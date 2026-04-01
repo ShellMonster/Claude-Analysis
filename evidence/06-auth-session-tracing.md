@@ -35,16 +35,17 @@
 - **macOS**: macOS Keychain (`security find-generic-password`)
 - **Linux**: `~/.claude/.credentials.json` 文件
 - **存储字段** (`utils/auth.ts:1217-1229`):
-  ```
-  claudeAiOauth: {
-    accessToken: string
-    refreshToken: string
-    expiresAt: number        // Date.now() + expiresIn * 1000
-    scopes: string[]
-    subscriptionType: 'max' | 'pro' | 'enterprise' | 'team' | null
-    rateLimitTier: string | null
-  }
-  ```
+
+```typescript
+claudeAiOauth: {
+  accessToken: string
+  refreshToken: string
+  expiresAt: number        // Date.now() + expiresIn * 1000
+  scopes: string[]
+  subscriptionType: 'max' | 'pro' | 'enterprise' | 'team' | null
+  rateLimitTier: string | null
+}
+```
 
 **辅助存储**: Global Config (`~/.claude.json`)
 - `oauthAccount`: 账户信息（accountUuid, emailAddress, organizationUuid, displayName, billingType, subscriptionCreatedAt 等）
@@ -151,7 +152,7 @@
 
 ### 上报字段 (TranscriptMessage)
 
-```
+```typescript
 TranscriptMessage = SerializedMessage & {
   // SerializedMessage 基础字段:
   cwd: string                    // 工作目录
@@ -272,10 +273,11 @@ handleOAuth401Error(failedAccessToken)
   │         → checkAndRefreshOAuthTokenIfNeeded(0, force=true)
   │
   └─ 5. 强制刷新: 跳过本地过期检查，直接执行刷新流程
-        → 获取跨进程锁 → 刷新 token → 保存到 Secure Storage
+       → 获取跨进程锁 → 刷新 token → 保存到 Secure Storage
 ```
 
 ### withOAuth401Retry 模式 (`utils/http.ts:115-136`)
+
 ```typescript
 async function withOAuth401Retry<T>(request: () => Promise<T>): Promise<T> {
   try {
@@ -366,6 +368,7 @@ checkAndRefreshOAuthTokenIfNeededImpl()
 - Ant 用户或 GrowthBook `enhanced_telemetry_beta` gate
 
 ### Span 类型
+
 | Span | 说明 |
 |------|------|
 | `claude_code.interaction` | 用户请求 → Claude 响应周期 |
